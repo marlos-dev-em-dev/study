@@ -700,3 +700,46 @@ textarea { resize: vertical; }
 .calc-painel.flutuante .calc-dica {
   display: none;
 }
+
+/* ===== Correção instantânea ===== */
+#questao-correcao {
+  margin-top: 16px;
+}
+
+/* Cor do texto geral da caixa de correção (modo claro) */
+#questao-correcao .correcao-item {
+  color: #1f2937;
+  padding: 14px 16px;
+  border-radius: 8px;
+}
+
+/* Texto de acerto (verde) e erro (vermelho) — modo claro */
+#questao-correcao .certa-txt {
+  color: #14532d;
+}
+
+#questao-correcao .errada-txt {
+  color: #991b1b;
+}
+
+/* Explicação da questão — modo claro */
+#questao-correcao .texto-medio {
+  color: #374151;
+}
+
+/* ===== Versão para o Modo Escuro ===== */
+[data-tema="escuro"] #questao-correcao .correcao-item {
+  color: #f3f4f6;
+}
+
+[data-tema="escuro"] #questao-correcao .certa-txt {
+  color: #86efac;
+}
+
+[data-tema="escuro"] #questao-correcao .errada-txt {
+  color: #fca5a5;
+}
+
+[data-tema="escuro"] #questao-correcao .texto-medio {
+  color: #174b99;
+}

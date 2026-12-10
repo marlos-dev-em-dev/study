@@ -176,8 +176,10 @@ function criarSessao(config) {
     atualizadoEm: agora,
     modo: config.modo,
     materia: config.materia || null,
+    correcaoInstantanea: !!config.correcaoInstantanea,
     ordem: escolhidas.map(function (q) { return q.id; }),
     respostas: {},
+    corrigidas: {},
     rascunhos: {},
     atual: 0,
     status: "em_andamento"
@@ -190,6 +192,7 @@ function criarSessao(config) {
 function responder(indice) {
   const s = sessao();
   const qid = s.ordem[s.atual];
+  if (s.correcaoInstantanea && s.corrigidas && s.corrigidas[qid]) return;
   s.respostas[qid] = indice;
   s.atualizadoEm = new Date().toISOString();
   salvar();
@@ -202,6 +205,27 @@ function mover(delta) {
   s.atualizadoEm = new Date().toISOString();
   salvar();
   renderizarProva();
+}
+
+function avancarQuestao() {
+  const s = sessao();
+  if (!s) return;
+  const qid = s.ordem[s.atual];
+
+  if (s.correcaoInstantanea) {
+    if (!s.corrigidas) s.corrigidas = {};
+    if (!s.corrigidas[qid]) {
+      s.corrigidas[qid] = true;
+      s.atualizadoEm = new Date().toISOString();
+      salvar();
+      renderizarProva();
+      return;
+    }
+  }
+
+  if (s.atual < s.ordem.length - 1) {
+    mover(1);
+  }
 }
 
 function finalizarProva() {
@@ -274,6 +298,7 @@ function renderizarProva() {
     enunciado: "Esta questão foi removida do banco.",
     alternativas: [], correta: -1, materia: ""
   };
+  const corrigida = !!(s.correcaoInstantanea && s.corrigidas && s.corrigidas[qid]);
 
   document.getElementById("prova-modo").textContent = nomeSessao(s);
   document.getElementById("prova-contador").textContent =
@@ -287,10 +312,40 @@ function renderizarProva() {
   const letras = ["A", "B", "C", "D", "E"];
   document.getElementById("questao-alternativas").innerHTML = q.alternativas.map(function (texto, i) {
     const marcada = s.respostas[qid] === i ? " marcada" : "";
-    return '<button type="button" class="alternativa' + marcada + '" data-idx="' + i + '">' +
+    let statusCls = "";
+    if (corrigida) {
+      if (i === q.correta) statusCls = " certa";
+      else if (s.respostas[qid] === i) statusCls = " errada";
+    }
+    return '<button type="button" class="alternativa' + marcada + statusCls + '" data-idx="' + i + '"' +
+      (corrigida ? " disabled" : "") + '>' +
       '<span class="bolha">' + letras[i] + "</span>" +
       '<span class="alt-texto">' + esc(texto) + "</span></button>";
   }).join("");
+
+  const elCorrecao = document.getElementById("questao-correcao");
+  if (elCorrecao) {
+    if (corrigida) {
+      const resp = s.respostas[qid];
+      const acertou = resp === q.correta;
+      const sua = resp === undefined
+        ? "em branco"
+        : letras[resp] + " — " + esc(q.alternativas[resp]);
+      const correta = letras[q.correta] + " — " + esc(q.alternativas[q.correta]);
+
+      elCorrecao.hidden = false;
+      elCorrecao.innerHTML =
+        '<div class="correcao-item ' + (acertou ? "certa" : "errada") + '">' +
+        '<p class="linha-resposta ' + (acertou ? "certa-txt" : "errada-txt") + '"><strong>' +
+        (acertou ? "Você acertou!" : "Você errou.") + "</strong> Sua resposta: " + sua + "</p>" +
+        '<p class="linha-resposta certa-txt">Resposta correta: ' + correta + "</p>" +
+        (q.explicacao ? '<p class="texto-medio">' + esc(q.explicacao) + "</p>" : "") +
+        "</div>";
+    } else {
+      elCorrecao.hidden = true;
+      elCorrecao.innerHTML = "";
+    }
+  }
 
   document.getElementById("prova-quadro").innerHTML = s.ordem.map(function (id, i) {
     const cls = (i === s.atual ? "atual " : "") + (s.respostas[id] !== undefined ? "respondida" : "");
@@ -298,7 +353,11 @@ function renderizarProva() {
   }).join("");
 
   document.getElementById("btn-anterior").disabled = s.atual === 0;
-  document.getElementById("btn-proxima").disabled = s.atual >= s.ordem.length - 1;
+  const btnProxima = document.getElementById("btn-proxima");
+  const ultima = s.atual >= s.ordem.length - 1;
+  btnProxima.disabled = ultima && (!s.correcaoInstantanea || corrigida);
+  btnProxima.textContent = (s.correcaoInstantanea && !corrigida && ultima) ? "Ver correção" : "Próxima →";
+
   carregarRascunho();
 }
 
@@ -393,11 +452,12 @@ function submeterNovaProva(e) {
   const modo = document.querySelector('input[name="modo"]:checked').value;
   const qtdSelecionada = document.getElementById("quantidade").value;
 
-  const config = {
+const config = {
     modo: modo,
     materia: modo === "materia" ? document.getElementById("materia-selecionada").value : null,
     quantidade: qtdSelecionada === "todas" ? "todas" : parseInt(qtdSelecionada, 10),
-    embaralhar: document.getElementById("embaralhar").checked
+    embaralhar: document.getElementById("embaralhar").checked,
+    correcaoInstantanea: document.getElementById("correcao-instantanea").checked
   };
 
   const s = criarSessao(config);
@@ -591,7 +651,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("questao-alternativas").addEventListener("click", clicarAlternativa);
   document.getElementById("prova-quadro").addEventListener("click", clicarQuadro);
   document.getElementById("btn-anterior").addEventListener("click", function () { mover(-1); });
-  document.getElementById("btn-proxima").addEventListener("click", function () { mover(1); });
+  document.getElementById("btn-proxima").addEventListener("click", avancarQuestao);
   document.getElementById("btn-finalizar").addEventListener("click", finalizarProva);
 
   document.getElementById("lista-andamento").addEventListener("click", clicarAndamento);
