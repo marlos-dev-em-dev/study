@@ -175,9 +175,9 @@ const BANCO_PADRAO = [
       "16 minutos.",
       "18 minutos."
     ],
-    correta: 1,
+    correta: 2,
     materia: "Matemática",
-    explicacao: "A redução líquida é de 7 litros por minuto. A diferença é 98 litros, portanto 98 ÷ 7 = 14 minutos. Atenção: a alternativa correta deve ser 14 minutos, índice 2."
+    explicacao: "A redução líquida é de 7 litros por minuto. A diferença é 98 litros, portanto 98 ÷ 7 = 14 minutos."
   },
   {
     id: "q013",
@@ -231,7 +231,7 @@ const BANCO_PADRAO = [
       "2/3.",
       "3/4."
     ],
-    correta: 3,
+    correta: 4,
     materia: "Matemática",
     explicacao: "Há 9 bolas que não são azuis entre 12. A probabilidade é 9/12 = 3/4."
   },
@@ -266,16 +266,10 @@ const BANCO_PADRAO = [
   {
     id: "q019",
     enunciado: "Uma fábrica deseja colocar 24 litros de líquido em recipientes cilíndricos de raio 10 cm e altura 30 cm. Considere π = 3. Quantos recipientes completamente cheios serão necessários, no mínimo?",
-    alternativas: [
-      "6.",
-      "7.",
-      "8.",
-      "9.",
-      "10."
-    ],
-    correta: 2,
+    alternativas: ["2.", "3.", "4.", "5.", "6."],
+    correta: 1,
     materia: "Matemática",
-    explicacao: "Cada recipiente comporta 3 × 10² × 30 = 9.000 cm³, ou 9 litros. Para 24 litros são necessários 3 recipientes. Atenção: índice correto 2 corresponde à alternativa C, 8 recipientes; o resultado correto é 3, portanto as alternativas devem ser revistas antes da aplicação."
+    explicacao: "Cada recipiente comporta 3 × 10² × 30 = 9.000 cm³, ou 9 litros. Para armazenar 24 litros, são necessários 24 ÷ 9 = 2,67 recipientes. Como todos devem estar completamente cheios, são necessários 3 recipientes. Alternativa B, índice 1."
   },
   {
     id: "q020",
@@ -287,16 +281,16 @@ const BANCO_PADRAO = [
       "107.",
       "111."
     ],
-    correta: 1,
+    correta: 2,
     materia: "Matemática",
-    explicacao: "É uma progressão aritmética de razão 4. O 25º termo é 7 + 24 × 4 = 103. Atenção: índice correto 2, alternativa C."
+    explicacao: "É uma progressão aritmética de razão 4. O 25º termo é 7 + 24 × 4 = 103."
   },
 
   // LÓGICA
 
   {
     id: "q021",
-    enunciado: "Uma empresa estabelece a regra: 'Todo funcionário que acessa o servidor precisa de autorização. Carlos acessou o servidor.' Qual conclusão é necessariamente verdadeira?",
+    enunciado: "Uma empresa estabelece a regra: 'Todo funcionário que acessa o servidor precisa de autorização.' Carlos é funcionário dessa empresa e acessou o servidor. Qual conclusão é necessariamente verdadeira?",
     alternativas: [
       "Carlos é administrador.",
       "Carlos possui autorização.",
@@ -318,9 +312,9 @@ const BANCO_PADRAO = [
       "EX.",
       "FV."
     ],
-    correta: 0,
+    correta: 1,
     materia: "Lógica",
-    explicacao: "A primeira letra avança no alfabeto (A, B, C, D, E), enquanto a segunda retrocede (Z, Y, X, W, V). O próximo código é EV. Índice correto 1."
+    explicacao: "A primeira letra avança no alfabeto (A, B, C, D, E), enquanto a segunda retrocede (Z, Y, X, W, V). O próximo código é EV."
   },
 
   // FÍSICA
@@ -809,7 +803,7 @@ const BANCO_PADRAO = [
       "20 g/L.",
       "22 g/L."
     ],
-    correta: 1,
+    correta: 2,
     materia: "Química",
     explicacao: "A primeira solução contém 6 g de soluto e a segunda contém 3 g. A mistura possui 9 g em 0,5 L. Concentração final: 18 g/L. A alternativa correta é C, índice 2."
   },
